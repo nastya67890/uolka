@@ -1,234 +1,420 @@
-!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Игроград — создавай и играй</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font: 16px Arial, sans-serif; color: #202124;
-      background: #f5f6fa;
-    }
-    header {
-      padding: 20px max(20px, calc((100% - 1100px) / 2));
-      background: white; display: flex; align-items: center;
-      justify-content: space-between; gap: 16px;
-      border-bottom: 1px solid #e8e9ef;
-    }
-    .logo { font-weight: 800; font-size: 24px; color: #635bff; }
-    button, .button {
-      border: 0; border-radius: 12px; padding: 12px 17px;
-      background: #635bff; color: white; font-weight: 700;
-      cursor: pointer; text-decoration: none;
-    }
-    button:hover, .button:hover { background: #5149e7; }
-    main { max-width: 1100px; margin: 32px auto; padding: 0 20px; }
-    .hero {
-      background: linear-gradient(120deg, #e9e8ff, #fff0d9);
-      border-radius: 24px; padding: 36px; margin-bottom: 28px;
-    }
-    h1 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 42px); }
-    .muted { color: #686b78; line-height: 1.5; }
-    .toolbar { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 18px; }
-    .card, .panel {
-      background: white; border: 1px solid #ececf2; border-radius: 18px;
-      padding: 20px; box-shadow: 0 5px 18px #25254a0a;
-    }
-    .emoji { font-size: 36px; }
-    .card h3 { margin: 10px 0 6px; }
-    .card button { margin-top: 12px; }
-    .panel { max-width: 650px; margin: 20px auto; }
-    label { display: block; font-weight: 700; margin: 16px 0 7px; }
-    input, textarea {
-      width: 100%; padding: 12px; border: 1px solid #d9dbe5;
-      border-radius: 10px; font: inherit;
-    }
-    textarea { min-height: 150px; resize: vertical; }
-    .row { display: flex; gap: 10px; margin-top: 16px; }
-    .row button { flex: 1; }
-    .secondary { background: #ecebff; color: #4038c9; }
-    .secondary:hover { background: #dddbff; }
-    .question { font-size: 22px; font-weight: 700; margin: 18px 0; }
-    .hidden { display: none; }
-    footer { text-align: center; padding: 30px; color: #777; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Мастерская новогодних игрушек</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(180deg, #0b1e3a 0%, #1a3a5c 50%, #0f2a4a 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  header { text-align: center; padding: 30px 20px 10px; }
+  header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  }
+  header p { color: #cfe3ff; }
+
+  main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    padding: 30px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .controls {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+    flex: 1 1 300px;
+    max-width: 380px;
+  }
+
+  .controls h2 { margin-bottom: 18px; color: #ffd700; }
+
+  label { display: block; margin-bottom: 15px; font-size: 0.95rem; }
+
+  select, input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #46658c;
+    background: #12294a;
+    color: #fff;
+    font-size: 1rem;
+  }
+
+  input[type="color"] {
+    width: 100%;
+    height: 40px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  input[type="range"] { width: 100%; margin-top: 6px; accent-color: #ff2e63; }
+
+  .buttons { display: flex; gap: 10px; margin-top: 20px; }
+
+  button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  #download { background: linear-gradient(135deg,#ff2e63,#ff6b9d); color: #fff; }
+  #random   { background: linear-gradient(135deg,#ffd700,#ffb300); color: #0b1e3a; }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255,255,255,0.25);
+  }
+
+  .preview {
+    flex: 1 1 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  canvas {
+    background: rgba(255,255,255,0.05);
+    border-radius: 18px;
+    border: 2px dashed rgba(255,255,255,0.25);
+    max-width: 100%;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #9bb6d6;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .snowfall { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .snowflake {
+    position: absolute;
+    top: -10px;
+    color: #fff;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(360deg); }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">🎮 Игроград</div>
-    <button id="createTop">＋ Создать игру</button>
-  </header>
 
-  <main>
-    <section class="hero">
-      <h1>Играй. Создавай. Делись.</h1>
-      <p class="muted">Придумывай свои викторины и запускай их прямо в браузере.</p>
-      <button id="createHero">Создать свою игру</button>
-    </section>
+<div class="snowfall" id="snowfall"></div>
 
-    <section id="catalog">
-      <div class="toolbar">
-        <div>
-          <h2>Игры сообщества</h2>
-          <div class="muted">Твои игры сохраняются в этом браузере.</div>
-        </div>
-      </div>
-      <div class="grid" id="games"></div>
-    </section>
+<header>
+  <h1>🎄 Мастерская новогодних игрушек</h1>
+  <p>Создай свой шар, снежинку или звезду и скачай её!</p>
+</header>
 
-    <section id="creator" class="panel hidden">
-      <h2>Конструктор викторины</h2>
-      <p class="muted">Добавь вопросы: каждый с новой строки, формат — вопрос | ответ.</p>
-      <label for="title">Название игры</label>
-      <input id="title" maxlength="50" placeholder="Например: Космос">
-      <label for="questions">Вопросы и ответы</label>
-      <textarea id="questions" placeholder="Какая планета Красная? | Марс&#10;Сколько будет 2 + 2? | 4"></textarea>
-      <div class="row">
-        <button id="save">Сохранить игру</button>
-        <button class="secondary" id="cancel">Отмена</button>
-      </div>
-    </section>
+<main>
+  <section class="controls">
+    <h2>Настрой игрушку</h2>
 
-    <section id="player" class="panel hidden"></section>
-  </main>
+    <label>Тип игрушки:
+      <select id="type">
+        <option value="ball">Ёлочный шар</option>
+        <option value="snowflake">Снежинка</option>
+        <option value="star">Звезда</option>
+      </select>
+    </label>
 
-  <footer>Сделано для тех, кто любит придумывать игры ✨</footer>
+    <label>Цвет:
+      <input type="color" id="color" value="#ff2e63">
+    </label>
 
-  <script>
-    const starterGames = [
-      { id: "demo-space", title: "Космическая викторина", emoji: "🚀",
-        questions: [
-          { q: "Какая планета известна как Красная планета?", a: "Марс" },
-          { q: "Как называется наша галактика?", a: "Млечный Путь" }
-        ] }
-    ];
+    <label>Второй цвет (узор):
+      <input type="color" id="color2" value="#ffd700">
+    </label>
 
-    const loadGames = () => {
-      try { return JSON.parse(localStorage.getItem("igrogрад-games")) || starterGames; }
-      catch { return starterGames; }
-    };
-    let games = loadGames();
+    <label>Надпись (для шара):
+      <input type="text" id="text" maxlength="12" placeholder="Например: 2025">
+    </label>
 
-    const catalog = document.querySelector("#catalog");
-    const creator = document.querySelector("#creator");
-    const player = document.querySelector("#player");
-    const gameList = document.querySelector("#games");
+    <label>Размер:
+      <input type="range" id="size" min="150" max="400" value="250">
+    </label>
 
-    function show(section) {
-      catalog.classList.toggle("hidden", section !== "catalog");
-      creator.classList.toggle("hidden", section !== "creator");
-      player.classList.toggle("hidden", section !== "player");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    <div class="buttons">
+      <button id="download">⬇️ Скачать PNG</button>
+      <button id="random">🎲 Случайная</button>
+    </div>
+  </section>
 
-    function renderGames() {
-      gameList.replaceChildren();
-      games.forEach(game => {
-        const card = document.createElement("article");
-        card.className = "card";
-        const emoji = document.createElement("div");
-        emoji.className = "emoji";
-        emoji.textContent = game.emoji || "🧩";
-        const title = document.createElement("h3");
-        title.textContent = game.title;
-        const info = document.createElement("div");
-        info.className = "muted";
-        info.textContent = `${game.questions.length} вопросов`;
-        const play = document.createElement("button");
-        play.textContent = "Играть";
-        play.addEventListener("click", () => startGame(game));
-        card.append(emoji, title, info, play);
-        gameList.append(card);
+  <section class="preview">
+    <canvas id="canvas" width="500" height="500"></canvas>
+  </section>
+</main>
+
+<footer>
+  <p>Сделано с ❤️ для новогоднего настроения</p>
+</footer>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+const typeEl   = document.getElementById('type');
+const colorEl  = document.getElementById('color');
+const color2El = document.getElementById('color2');
+const textEl   = document.getElementById('text');
+const sizeEl   = document.getElementById('size');
+
+const downloadBtn = document.getElementById('download');
+const randomBtn   = document.getElementById('random');
+
+const W = canvas.width;
+const H = canvas.height;
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  const size   = parseInt(sizeEl.value);
+  const type   = typeEl.value;
+  const color  = colorEl.value;
+  const color2 = color2El.value;
+  const text   = textEl.value;
+
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+
+  if (type === 'ball')           drawBall(size, color, color2, text);
+  else if (type === 'snowflake') drawSnowflake(size, color, color2);
+  else if (type === 'star')      drawStar(size, color, color2);
+
+  ctx.restore();
+}
+
+function drawBall(size, color, color2, text) {
+  const r = size / 2;
+
+  const grad = ctx.createRadialGradient(-r*0.3, -r*0.3, r*0.1, 0, 0, r);
+  grad.addColorStop(0, lighten(color, 60));
+  grad.addColorStop(0.5, color);
+  grad.addColorStop(1, darken(color, 40));
+
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Узор
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.clip();
+
+  ctx.strokeStyle = color2;
+  ctx.lineWidth = r * 0.05;
+  for (let i = -3; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(-r, i * r * 0.35);
+    ctx.lineTo(r, i * r * 0.35 + r * 0.15);
+    ctx.stroke();
+  }
+
+  // Блик
+  ctx.beginPath();
+  ctx.arc(-r*0.35, -r*0.35, r*0.25, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.fill();
+
+  ctx.restore();
+
+  // Надпись
+  if (text) {
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = 'rgba(0,0,0,0.4)';
+    ctx.lineWidth = 4;
+    ctx.font = `bold ${r * 0.35}px Segoe UI, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.strokeText(text, 0, 0);
+    ctx.fillText(text, 0, 0);
+  }
+
+  // Петелька
+  ctx.beginPath();
+  ctx.arc(0, -r - 12, 8, 0, Math.PI * 2);
+  ctx.strokeStyle = color2;
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.rect(-6, -r - 8, 12, 10);
+  ctx.fillStyle = color2;
+  ctx.fill();
+}
+
+function drawSnowflake(size, color, color2) {
+  const r = size / 2;
+  const arms = 6;
+
+  for (let i = 0; i < arms; i++) {
+    ctx.save();
+    ctx.rotate((Math.PI * 2 * i) / arms);
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -r);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = size * 0.03;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    const branchSizes = [0.35, 0.55, 0.75];
+    branchSizes.forEach(bs => {
+      const y = -r * bs;
+      const len = r * 0.25 * (1 - bs * 0.3);
+      [-1, 1].forEach(dir => {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(dir * len, y - len);
+        ctx.strokeStyle = color2;
+        ctx.lineWidth = size * 0.02;
+        ctx.stroke();
       });
-    }
-
-    function startGame(game) {
-      let index = 0, score = 0;
-      show("player");
-
-      function next() {
-        if (index >= game.questions.length) {
-          player.replaceChildren();
-          const heading = document.createElement("h2");
-          heading.textContent = "Игра окончена!";
-          const result = document.createElement("p");
-          result.className = "question";
-          result.textContent = `Правильных ответов: ${score} из ${game.questions.length}`;
-          const back = document.createElement("button");
-          back.textContent = "К играм";
-          back.addEventListener("click", () => show("catalog"));
-          player.append(heading, result, back);
-          return;
-        }
-
-        const item = game.questions[index];
-        player.replaceChildren();
-        const heading = document.createElement("h2");
-        heading.textContent = game.title;
-        const progress = document.createElement("div");
-        progress.className = "muted";
-        progress.textContent = `Вопрос ${index + 1} из ${game.questions.length}`;
-        const question = document.createElement("div");
-        question.className = "question";
-        question.textContent = item.q;
-        const answer = document.createElement("input");
-        answer.placeholder = "Твой ответ";
-        answer.setAttribute("aria-label", "Твой ответ");
-        const feedback = document.createElement("p");
-        feedback.className = "muted";
-        const check = document.createElement("button");
-        check.textContent = "Ответить";
-        check.addEventListener("click", () => {
-          if (answer.value.trim().toLowerCase() === item.a.trim().toLowerCase()) {
-            score++;
-            feedback.textContent = "Верно! 🎉";
-          } else {
-            feedback.textContent = `Ответ: ${item.a}`;
-          }
-          check.textContent = index === game.questions.length - 1 ? "Результат" : "Дальше";
-          check.onclick = () => { index++; next(); };
-        });
-        player.append(heading, progress, question, answer, feedback, check);
-      }
-      next();
-    }
-
-    function openCreator() {
-      document.querySelector("#title").value = "";
-      document.querySelector("#questions").value = "";
-      show("creator");
-    }
-
-    document.querySelector("#createTop").addEventListener("click", openCreator);
-    document.querySelector("#createHero").addEventListener("click", openCreator);
-    document.querySelector("#cancel").addEventListener("click", () => show("catalog"));
-
-    document.querySelector("#save").addEventListener("click", () => {
-      const title = document.querySelector("#title").value.trim();
-      const lines = document.querySelector("#questions").value
-        .split("\n").map(line => line.trim()).filter(Boolean);
-      const questions = lines.map(line => {
-        const separator = line.indexOf("|");
-        return separator < 0 ? null : {
-          q: line.slice(0, separator).trim(),
-          a: line.slice(separator + 1).trim()
-        };
-      }).filter(item => item && item.q && item.a);
-
-      if (!title || questions.length === 0) {
-        alert("Укажи название и хотя бы один вопрос с ответом через |");
-        return;
-      }
-
-      games.unshift({ id: crypto.randomUUID(), title, emoji: "🧩", questions });
-      localStorage.setItem("igrogрад-games", JSON.stringify(games));
-      renderGames();
-      show("catalog");
     });
 
-    renderGames();
-  </script>
+    ctx.restore();
+  }
+
+  ctx.beginPath();
+  ctx.arc(0, 0, size * 0.05, 0, Math.PI * 2);
+  ctx.fillStyle = color2;
+  ctx.fill();
+}
+
+function drawStar(size, color, color2) {
+  const r = size / 2;
+  const points = 5;
+  const innerR = r * 0.45;
+
+  ctx.beginPath();
+  for (let i = 0; i < points * 2; i++) {
+    const angle = (Math.PI * i) / points - Math.PI / 2;
+    const rad = i % 2 === 0 ? r : innerR;
+    const x = Math.cos(angle) * rad;
+    const y = Math.sin(angle) * rad;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+
+  const grad = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r);
+  grad.addColorStop(0, lighten(color, 50));
+  grad.addColorStop(1, color);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.strokeStyle = color2;
+  ctx.lineWidth = size * 0.03;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(-r*0.15, -r*0.15, r*0.12, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fill();
+}
+
+function hexToRgb(hex) {
+  const m = hex.replace('#', '');
+  return {
+    r: parseInt(m.substring(0, 2), 16),
+    g: parseInt(m.substring(2, 4), 16),
+    b: parseInt(m.substring(4, 6), 16)
+  };
+}
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(v => {
+    const s = Math.max(0, Math.min(255, v)).toString(16);
+    return s.length === 1 ? '0' + s : s;
+  }).join('');
+}
+function lighten(hex, amt) {
+  const { r, g, b } = hexToRgb(hex);
+  return rgbToHex(r + amt, g + amt, b + amt);
+}
+function darken(hex, amt) { return lighten(hex, -amt); }
+
+function randomize() {
+  const types = ['ball', 'snowflake', 'star'];
+  typeEl.value   = types[Math.floor(Math.random() * types.length)];
+  colorEl.value  = randColor();
+  color2El.value = randColor();
+  sizeEl.value   = 150 + Math.floor(Math.random() * 200);
+  textEl.value   = ['2025','2026','С НГ!','🎄','❄️',''][Math.floor(Math.random()*6)];
+  draw();
+}
+
+function randColor() {
+  const palette = ['#ff2e63','#ffd700','#00c2a8','#3d5afe',
+                   '#ff6b00','#9c27b0','#00bcd4','#e91e63','#4caf50'];
+  return palette[Math.floor(Math.random() * palette.length)];
+}
+
+downloadBtn.addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.download = `игрушка-${Date.now()}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+
+[typeEl, colorEl, color2El, textEl, sizeEl].forEach(el => {
+  el.addEventListener('input', draw);
+});
+randomBtn.addEventListener('click', randomize);
+
+function initSnow() {
+  const container = document.getElementById('snowfall');
+  const symbols = ['❄','❅','❆','•'];
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+    s.style.animationDuration = (6 + Math.random() * 8) + 's';
+    s.style.animationDelay = (-Math.random() * 10) + 's';
+    s.style.opacity = 0.4 + Math.random() * 0.6;
+    container.appendChild(s);
+  }
+}
+
+initSnow();
+draw();
+</script>
 </body>
 </html>
